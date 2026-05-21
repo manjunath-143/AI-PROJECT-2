@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task 3 - One-Shot and Few-Shot Prompting</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#1f1f1f;
+      color:white;
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:1000px;
+      margin:auto;
+      background:#2a2a2a;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .header{
+      background:#007b80;
+      padding:20px;
+      border-radius:6px;
+      margin-bottom:20px;
+    }
+
+    .header h1{
+      font-size:32px;
+      margin-bottom:10px;
+    }
+
+    .header p{
+      font-size:15px;
+      color:#d7f5f5;
+    }
+
+    .section{
+      display:flex;
+      margin-bottom:18px;
+      border-radius:5px;
+      overflow:hidden;
+    }
+
+    .section-title{
+      width:180px;
+      background:#0d5f73;
+      padding:18px;
+      font-weight:bold;
+      text-transform:uppercase;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .section-content{
+      flex:1;
+      background:#d7e7ea;
+      color:#222;
+      padding:18px;
+      line-height:1.6;
+    }
+
+    .note-title{
+      background:#3b7fc1;
+    }
+
+    .steps{
+      margin-top:25px;
+    }
+
+    .steps h2{
+      background:#007b80;
+      padding:14px;
+      text-align:center;
+      border-radius:5px;
+      margin-bottom:15px;
+    }
+
+    .steps ol{
+      padding-left:25px;
+      line-height:1.9;
+      color:#f0f0f0;
+    }
+
+    .sample{
+      margin-top:30px;
+    }
+
+    .sample h2{
+      background:#8b5e00;
+      padding:14px;
+      text-align:center;
+      border-radius:5px 5px 0 0;
+    }
+
+    .sample-box{
+      background:#f4ecd8;
+      color:#222;
+      padding:20px;
+      line-height:1.8;
+      border-radius:0 0 5px 5px;
+    }
+
+    .tips{
+      margin-top:30px;
+    }
+
+    .tips h2{
+      background:#007b80;
+      padding:14px;
+      text-align:center;
+      border-radius:5px 5px 0 0;
+    }
+
+    .tips-box{
+      background:#3b3b3b;
+      padding:20px;
+      line-height:1.8;
+      color:#e6e6e6;
+      border-radius:0 0 5px 5px;
+    }
+
+    .submit-section{
+      margin-top:30px;
+    }
+
+    .submit-row{
+      display:flex;
+      margin-bottom:10px;
+      overflow:hidden;
+      border-radius:5px;
+    }
+
+    .submit-label{
+      width:220px;
+      padding:18px;
+      font-weight:bold;
+      text-transform:uppercase;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+    }
+
+    .red{
+      background:#9b0000;
+    }
+
+    .purple{
+      background:#5d2a86;
+    }
+
+    .submit-content{
+      flex:1;
+      background:#f3dede;
+      color:#222;
+      padding:18px;
+      line-height:1.7;
+    }
+
+    .purple-content{
+      background:#e7d7f2;
+    }
+
+    @media(max-width:768px){
+      .section,
+      .submit-row{
+        flex-direction:column;
+      }
+
+      .section-title,
+      .submit-label{
+        width:100%;
+      }
+
+      .header h1{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>TASK 3 – One-Shot and Few-Shot Prompting</h1>
+      <p>
+        Technique: One-Shot / Few-Shot |
+        CO Mapped: CO4 |
+        Difficulty: Beginner-Intermediate
+      </p>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="section">
+      <div class="section-title">Overview</div>
+      <div class="section-content">
+        Teach the AI to solve resistance calculations by giving it 1 example
+        (one-shot), then 3 examples (few-shot). Observe how the quality and
+        format of the AI’s answers improves as you provide more demonstrations.
+      </div>
+    </div>
+
+    <!-- CONCEPT NOTE -->
+    <div class="section">
+      <div class="section-title note-title">Concept Note</div>
+      <div class="section-content">
+        One-shot gives the AI one worked example before asking it to solve a
+        new problem. Few-shot gives 2–4 examples. This helps the AI understand
+        the pattern, format, and level of detail you expect — like showing a
+        student how to solve one sum before asking them to solve the next.
+        More examples = better calibration.
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps">
+      <h2>Step-by-Step Instructions</h2>
+
+      <ol>
+        <li>
+          <b>ONE-SHOT:</b> Include ONE worked example of
+          R = V/I. Then ask a new problem.
+        </li>
+
+        <li>
+          Copy the AI response. Note how it answered —
+          did it follow your format?
+        </li>
+
+        <li>
+          <b>FEW-SHOT:</b> Add TWO MORE examples (3 total),
+          then ask a new problem.
+        </li>
+
+        <li>
+          Compare one-shot vs few-shot responses:
+          Did the AI improve? Follow the format better?
+          Show all steps?
+        </li>
+
+        <li>
+          Write a comparison table and summary paragraph
+          on how increasing examples improved output.
+        </li>
+      </ol>
+    </div>
+
+    <!-- SAMPLE -->
+    <div class="sample">
+      <h2>Sample Good Prompt</h2>
+
+      <div class="sample-box">
+        Few-shot: “I will give you examples of calculating resistance.
+        Follow the same format in your answer.<br><br>
+
+        Example 1: V=10V, I=2A → R = V/I = 10/2 = 5 Ohms<br>
+        Example 2: V=15V, I=3A → R = 15/3 = 5 Ohms<br>
+        Example 3: V=9V, I=3A → R = 9/3 = 3 Ohms<br><br>
+
+        Now solve: V=36V, I=4A. Show your working in the same format.”
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="tips">
+      <h2>Hints & Tips</h2>
+
+      <div class="tips-box">
+        ➤ Keep your examples consistent in format —
+        the AI will mimic the pattern you show it.<br>
+
+        ➤ Notice whether the AI includes the formula,
+        the working, and the final unit (Ohms).<br>
+
+        ➤ After few-shot, try asking an incorrect problem
+        (e.g., with wrong units) to see if the AI catches the error!
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+
+      <div class="submit-row">
+        <div class="submit-label red">What To Submit</div>
+
+        <div class="submit-content">
+          (a) One-shot prompt + response<br>
+          (b) Few-shot prompt + response<br>
+          (c) Comparison table (format/accuracy/detail)
+          and summary paragraph on how increasing examples improved output.
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <div class="submit-label purple">Rubric Focus</div>
+
+        <div class="submit-content purple-content">
+          Appropriate Use of Prompting Technique +
+          Analysis & Comparison
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
